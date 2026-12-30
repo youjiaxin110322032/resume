@@ -56,13 +56,35 @@ dt{font-weight:700;font-size:18px;margin-bottom:4px}
 #education .two{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.cert{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:36px}.cert li{padding:9px 0;border-top:1px solid var(--line)}.sub{font-size:22px;font-weight:700;margin-bottom:16px}#work{padding-bottom:0}.en{color:var(--soft);font-weight:500}
 .bio{columns:2;column-gap:clamp(36px,5vw,72px)}.bio p{break-inside:avoid;margin-bottom:1.1em}
 footer h2{margin-bottom:12px}
-@media(max-width:760px){.labs figure{height:auto}.hero,.job,.two,#education .two{grid-template-columns:minmax(0,1fr)}.hero{gap:0}.hero>div{padding-bottom:28px}.hero img{max-width:400px;margin:auto}.job .pic{order:-1;min-height:0}.bio{columns:1}.aw li{grid-template-columns:3em minmax(0,1fr)}.aw li>:last-child{grid-column:2}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{nav,button{display:none}.job,.labs>div,.aw li{break-inside:avoid}}
+/* 特效 */
+header.band{position:relative;overflow:hidden}.hero{position:relative;z-index:1}
+#aurora{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);max-width:none;filter:blur(26px);pointer-events:none}
+.orb{position:absolute;left:0;top:0;width:190px;height:190px;margin:-95px 0 0 -95px;max-width:none!important;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff 0,#ffe45c 17%,#ffe45c66 32%,#5fd8ff4d 48%,#7a6cff26 62%,#7a6cff00 71%)}
+.star{position:fixed;z-index:3;width:44px;height:44px;margin:-22px 0 0 -22px;pointer-events:none;animation:star 2.6s ease-out forwards}
+@keyframes star{0%{opacity:0;transform:scale(.2)}14%{opacity:1;transform:scale(1.1) rotate(50deg)}70%{opacity:1}100%{opacity:0;transform:scale(.7) rotate(300deg)}}
+nav{background:#ffffffd9;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}nav a{background:linear-gradient(var(--blue),var(--blue)) 0 100%/0 3px no-repeat;transition:background-size .3s,color .25s}nav a[aria-current]{color:var(--blue);background-size:100% 3px}
+.film{position:relative;margin-top:clamp(44px,6vw,84px);background:var(--ink)}
+.film::before,.film::after{content:"";display:block;height:24px;background:repeating-linear-gradient(90deg,#0000 0 16px,#ffffff38 16px 38px,#0000 38px 54px) 0 50%/54px 12px repeat-x}
+.reel{overflow-x:auto;scrollbar-width:none}.reel ul{display:flex;width:max-content}.reel li{padding:4px 5px}
+.reel a{display:block;position:relative;width:216px;height:146px;border-radius:4px;overflow:hidden;background:#fff}
+.reel img{width:100%;height:100%;object-fit:cover;transition:transform .35s}.reel a:hover img{transform:scale(1.07)}
+.reel span{position:absolute;inset:auto 0 0;padding:34px 10px 8px;color:#fff;font-size:14px;font-weight:600;line-height:1.35;background:linear-gradient(#0000,#000000d9 50%,#000000eb)}
+.reel a:focus-visible{outline:3px solid #ffe45c;outline-offset:-3px}
+.reel.run{overflow:hidden}.reel.run>div{display:flex;width:max-content;animation:reel 55s linear infinite}
+.reel.run:hover>div,.reel.run:focus-within>div,.reel.stop>div{animation-play-state:paused}
+@keyframes reel{to{transform:translateX(-50%)}}
+.film button{position:absolute;right:max(5vw,20px);bottom:-22px;min-height:44px;padding:0 16px;background:var(--bg);display:inline-flex}
+.film button[hidden]{display:none}
+.pic{overflow:hidden}.pic img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.pic:hover img{transform:scale(1.035)}
+.pic.wait{opacity:0;transform:translateY(36px)}.pic{transition:opacity .7s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.act a,.act button{transition:transform .2s,box-shadow .2s}.act a:hover{transform:translateY(-2px);box-shadow:0 8px 24px #2438c959}.act button:hover{transform:translateY(-2px)}
+@media(max-width:760px){.reel a{width:176px;height:122px}.orb{width:150px;height:150px;margin:-75px 0 0 -75px}.labs figure{height:auto}.hero,.job,.two,#education .two{grid-template-columns:minmax(0,1fr)}.hero{gap:0}.hero>div{padding-bottom:28px}.hero img{max-width:400px;margin:auto}.job .pic{order:-1;min-height:0}.bio{columns:1}.aw li{grid-template-columns:3em minmax(0,1fr)}.aw li>:last-child{grid-column:2}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.orb{display:none}}
+@media print{nav,button,.film,.film button,#aurora,.orb{display:none}.pic.wait{opacity:1;transform:none}.job,.labs>div,.aw li{break-inside:avoid}}
 </style>
 </head>
 <body>
-<header class="band field"><div class="hero">
+<header class="band field"><canvas id="aurora" aria-hidden="true"></canvas><i class="orb" aria-hidden="true"></i><div class="hero">
 <div>
 <h1>游佳馨<span>Cindy</span></h1>
 <p class="role">互動設計 × AI 程式開發</p>
@@ -79,39 +101,52 @@ footer h2{margin-bottom:12px}
 <div><p class="date">2024 夏季，台北</p><h3>水越設計股份有限公司</h3><p class="en" lang="en">Agua Design Co., Ltd</p><p class="award">暑期實習生</p>
 <p>參與品牌與空間敘事設計，將概念轉化為具體視覺成果。</p></div>
 </div></section>
+<div class="film" role="region" aria-label="專案膠卷，點選可跳到該專案"><div class="reel"><div><ul>
+<li><a href="#lifetoon"><img src="img/lifetoon-app.jpg" width="1400" height="933" alt=""><span>LIFETOON</span></a></li>
+<li><a href="#buddy"><img src="img/buddy.jpg" width="1047" height="582" alt=""><span>愛學伴 AI 虛擬學伴</span></a></li>
+<li><a href="#booth"><img src="img/booth2.jpg" width="213" height="384" alt=""><span>生成式 AI 拍貼機</span></a></li>
+<li><a href="#rookie"><img src="img/tnr.jpg" width="300" height="180" alt=""><span>AI 新秀計畫</span></a></li>
+<li><a href="#nextstop"><img src="img/nextstop.jpg" width="653" height="384" alt=""><span>Next Stop 智慧旅遊</span></a></li>
+<li><a href="#houtong"><img src="img/houtong.jpg" width="301" height="169" alt=""><span>侯硐貓村貓臉辨識系統</span></a></li>
+<li><a href="#parking"><img src="img/parking.jpg" width="324" height="176" alt=""><span>停車場自動偵測開關閘門</span></a></li>
+<li><a href="#rag"><img src="img/rag.jpg" width="1200" height="710" alt=""><span>RAG 知識庫 × LINE 推播</span></a></li>
+<li><a href="#spc"><img src="img/spc.jpg" width="832" height="647" alt=""><span>工廠數據清洗與自動化 SPC</span></a></li>
+<li><a href="#agent"><img src="img/gateway.jpg" width="1107" height="263" alt=""><span>PicoClaw 多通道 AI Agent</span></a></li>
+<li><a href="#shop"><img src="img/shop.jpg" width="1200" height="594" alt=""><span>電商爬蟲與數據瀏覽器</span></a></li>
+</ul></div></div><button type="button" hidden>暫停播放</button></div>
 <section class="band" id="projects"><h2>專案經歷</h2>
 
-<article class="job"><div><p class="date">2025.09–2026.05</p><h3>LIFETOON 青少年自我認同學習 App</h3><span class="award">2026 新一代設計展產學合作 金獎</span>
+<article class="job" id="lifetoon"><div><p class="date">2025.09–2026.05</p><h3>LIFETOON 青少年自我認同學習 App</h3><span class="award">2026 新一代設計展產學合作 金獎</span>
 <p class="what">互動介面（UI／Dashboard）與生成式 AI 串接</p>
 <ul class="dot"><li>負責應用程式互動介面與視覺化儀表板設計，並串接生成式 AI 模型（Gemini API），打造個人化的青少年引導學習與互動回饋體驗。</li><li>結合使用者需求訪談，將自我認知理論轉化為 App 功能。</li></ul></div>
 <div class="pic full" style="--c:#f5b83d"><img src="img/lifetoon-app.jpg" width="1400" height="933" alt="LIFETOON App 的多個手機畫面：漫畫日記、角色形象建構、聊天與我的魔獸，黃色背景"></div></article>
 
-<article class="job"><div><p class="date">2024 年起</p><h3>愛學伴 AI 虛擬學伴計畫</h3><span class="award">2024 全國 CSTAR 創新創業大賽 第一名</span>
+<article class="job" id="buddy"><div><p class="date">2024 年起</p><h3>愛學伴 AI 虛擬學伴計畫</h3><span class="award">2024 全國 CSTAR 創新創業大賽 第一名</span>
 <p class="what">團隊代表人：專案整體規劃、社群經營、內容行銷與公關活動</p>
 <ul class="dot"><li>規劃結合 AI 與大學生陪伴模式的學習平台，讓虛擬學伴在孩子遇到瓶頸時即時回應，縮小偏鄉教育資源落差。</li><li>走訪臺東 3 所國小進行訪談，並帶 75 位學童體驗 AI 圖像與音樂生成。</li><li>入選教育部 U-Start 創新創業計畫與大專院校創業實戰模擬平台。</li></ul></div>
 <div class="pic full" style="--c:#fff"><img src="img/buddy.jpg" width="1047" height="582" alt="AI 虛擬學伴功能介紹：情感陪伴、即時互動、學習成效追蹤、豐富學習資源、個人化學習、正向回饋"></div></article>
 
-<article class="job"><div><p class="date">2026.09–2027.01</p><h3>應用生成式 AI 拍貼機於品牌互動體驗之創作研究</h3><span class="award">碩士論文研究</span>
+<article class="job" id="booth"><div><p class="date">2026.09–2027.01</p><h3>應用生成式 AI 拍貼機於品牌互動體驗之創作研究</h3><span class="award">碩士論文研究</span>
 <p class="what">生成式 AI 影像串接、使用者互動體驗設計、實體互動裝置整合</p>
 <ul class="dot"><li>探索生成式 AI 導入實體拍貼機的商業應用，整合相機擷取、AI 風格轉換生成與即時介面回饋流程。</li><li>透過使用者體驗研究與原型測試優化互動體驗，驗證生成式 AI 在線下品牌行銷場域的技術落地與互動成效。</li></ul></div>
 <div class="pic three" style="--c:#efc3cd"><img src="img/booth1.jpg" width="216" height="382" alt="拍貼機起始畫面：客廳咖啡互動拍貼體驗"><img src="img/booth3.jpg" width="212" height="382" alt="拍貼機畫面：選擇專屬相框"><img src="img/booth2.jpg" width="213" height="384" alt="拍貼機畫面：選擇 AI 畫風"></div></article>
 
-<article class="job"><div><p class="date">2026.10–2027.01</p><h3>經濟部產業發展署 115 年度 AI 新秀計畫</h3><span class="award">300 小時培訓</span>
+<article class="job" id="rookie"><div><p class="date">2026.10–2027.01</p><h3>經濟部產業發展署 115 年度 AI 新秀計畫</h3><span class="award">300 小時培訓</span>
 <p class="what">Python 與大數據處理、電腦視覺與瑕疵檢測、機器學習、GenAI</p>
 <ul class="dot"><li>AI 影像檢測專題：運用 Python、OpenCV 進行影像前處理與資料擴增，以 YOLOv8 訓練偵測模型，評估精準度與召回率；並以影像縫合技術拼接無人機拍攝的風機葉片畫面，使用 ByteTrack 完成物件追蹤與計數。</li><li>企業知識庫原型：以 Python 搭配 LLM、RAG 架構與向量資料庫（FAISS／Chroma）建立問答系統，並以 Streamlit 打造互動查詢介面。</li></ul><p class="see"><a href="#labs">看培訓期間的專案實作</a></p></div>
 <div class="pic" style="--c:#cfc6ee"><img src="img/tnr.jpg" width="300" height="180" alt="專題封面：AI 辨識未剪耳浪貓，打造人與動物共生智慧社區"></div></article>
 
-<article class="job"><div><p class="date">2025.10–2025.11</p><h3>Next Stop 智慧旅遊</h3><span class="award">2025 觀光盃 Open Data 黑客松 佳作</span>
+<article class="job" id="nextstop"><div><p class="date">2025.10–2025.11</p><h3>Next Stop 智慧旅遊</h3><span class="award">2025 觀光盃 Open Data 黑客松 佳作</span>
 <p class="what">LINE 聊天機器人、LIFF 網頁介面開發、政府 Open Data API 串接</p>
 <ul class="dot"><li>以 LINE 為主要操作介面並開發 LIFF 網頁，串接政府 Open Data API，打造直覺流暢的對話式旅遊助理。</li><li>整合「AI 行程規劃」、「我的行程」、「景點推薦」與「旅遊回憶錄」四大核心模組，提供從行前規劃到旅程結束的一站式體驗。</li></ul></div>
 <div class="pic trip" style="--c:#123a5e"><img src="img/nextstop.jpg" width="653" height="384" alt="Next Stop 主視覺：黃昏湖畔公路上的彩色旅行巴士"><img src="img/trip1.jpg" width="216" height="384" alt="AI 產生的台南安平老街一日遊行程卡"><img src="img/trip2.jpg" width="216" height="384" alt="AI 產生的台中歌劇院兩日遊行程卡"></div></article>
 
-<article class="job"><div><p class="date">2025.08–2025.10</p><h3>侯硐貓村貓臉辨識系統</h3><span class="award">正修全國創新創意設計大賽 第三名</span>
+<article class="job" id="houtong"><div><p class="date">2025.08–2025.10</p><h3>侯硐貓村貓臉辨識系統</h3><span class="award">正修全國創新創意設計大賽 第三名</span>
 <p class="what">影像資料集前處理、KNN 貓臉辨識模型訓練</p>
 <ul class="dot"><li>負責流浪貓影像資料蒐集、前處理與 KNN 辨識模型訓練，解決多隻貓咪外觀特徵相似的辨識問題。</li><li>透過辨識結果自動對應貓咪結紮狀態、姓名與生活習慣資料，協助在地志工、動保單位系統化管理貓隻數量並落實動物保護。</li></ul></div>
 <div class="pic full" style="--c:#fbf6d8"><img src="img/houtong.jpg" width="301" height="169" alt="侯硐貓村數位觀光模組化指南的主視覺與手機畫面"></div></article>
 
-<article class="job"><div><p class="date">2025.11–2025.12</p><h3>停車場自動偵測開關閘門</h3><span class="award">嵌入式軟硬體整合實作</span>
+<article class="job" id="parking"><div><p class="date">2025.11–2025.12</p><h3>停車場自動偵測開關閘門</h3><span class="award">嵌入式軟硬體整合實作</span>
 <p class="what">Arduino／ESP32 微控制器、光遮斷器感測、RFID 身分辨識</p>
 <ul class="dot"><li>運用 Arduino／ESP32 結合光遮斷器與 RFID 模組，實作車輛進出自動偵測、身分驗證與閘門馬達控制邏輯。</li><li>完整經歷硬體接線、感測器訊號除錯與即時控制流程開發。</li></ul></div>
 <div class="pic full" style="--c:#2b57b8"><img src="img/parking.jpg" width="324" height="176" alt="麵包板上的 Arduino 電路、LCD 螢幕與 RFID 感應"></div></article>
@@ -119,19 +154,19 @@ footer h2{margin-bottom:12px}
 
 <section class="band field" id="labs"><h2>專案實作</h2>
 <p class="lead">以下作品皆於經濟部 AI 新秀計畫（金屬中心）培訓期間完成，涵蓋數據工程、知識庫、AI Agent 與電腦視覺。</p>
-<article class="job"><div><h3>多策略 RAG 知識庫 × LINE 推播</h3><span class="award">165 個文件片段，0.75–1.35 秒生成回答</span>
+<article class="job" id="rag"><div><h3>多策略 RAG 知識庫 × LINE 推播</h3><span class="award">165 個文件片段，0.75–1.35 秒生成回答</span>
 <p class="what">ChromaDB、multilingual-e5-small、RRF 混合檢索、LINE Messaging API、Streamlit</p>
 <ul class="dot"><li>針對企業規範文件繁多、一般 LLM 容易產生幻覺的問題，建構結合語意與關鍵字的 RRF 混合檢索問答系統。</li><li>回答附引用頁碼可溯源，並能自動推播 500 字內的摘要到 LINE，或匯出 Word／CSV 報表。</li></ul></div>
 <div class="pic full" style="--c:#16161d"><img src="img/rag.jpg" width="1200" height="710" loading="lazy" alt="RAG 問答系統的回答畫面，附字數統計與參考片段"></div></article>
-<article class="job"><div><h3>工廠數據清洗與自動化 SPC</h3><span class="award">90 次量測自動完成 MSA 檢定</span>
+<article class="job" id="spc"><div><h3>工廠數據清洗與自動化 SPC</h3><span class="award">90 次量測自動完成 MSA 檢定</span>
 <p class="what">Python、Pandas、X-bar／R 管制圖、Cp／Cpk、ANOVA</p>
 <ul class="dot"><li>盤點溫度、壓力、振動與轉速感測器的缺失值，以熱圖診斷斷線造成的整列缺失，定位到 M04 機台。</li><li>自動產出管制圖與變異數分析，完成 10 組零件、3 位作業員的量測系統分析：Gage R&amp;R 11.00%、可區分數 ndc 為 12。</li></ul></div>
 <div class="pic full" style="--c:#fff"><img src="img/spc.jpg" width="832" height="647" loading="lazy" alt="X-bar 與 R 管制圖，25 個子組皆在管制界限內"></div></article>
-<article class="job"><div><h3>PicoClaw 多通道 AI Agent</h3><span class="award">串接 LINE、Telegram、Discord</span>
+<article class="job" id="agent"><div><h3>PicoClaw 多通道 AI Agent</h3><span class="award">串接 LINE、Telegram、Discord</span>
 <p class="what">本機部署、Cloudflare Tunnel、Webhook、RAG、網頁爬取</p>
 <ul class="dot"><li>在本機部署 PicoClaw Gateway，透過 Cloudflare Tunnel 建立對外通道，讓 AI Agent 能跨通訊軟體接收指令並回傳結構化分析。</li><li>實測單次指令即可抓取並翻譯 10 則 CNN 國際新聞，也能擷取台股 0050 的盤中報價、成交量與績效指標。</li></ul></div>
 <div class="pic" style="--c:#0c111f"><img src="img/gateway.jpg" width="1107" height="263" loading="lazy" alt="Gateway 資料流：Discord 成員、Gateway、RAG 檢索、LLM"></div></article>
-<article class="job"><div><h3>電商爬蟲與 TWSE 數據瀏覽器</h3><span class="award">Streamlit 互動式報表</span>
+<article class="job" id="shop"><div><h3>電商爬蟲與 TWSE 數據瀏覽器</h3><span class="award">Streamlit 互動式報表</span>
 <p class="what">Python 爬蟲、Requests／Web API、Streamlit</p>
 <ul class="dot"><li>自動爬取 PChome 100 筆與 MOMO 150 筆商品價格，提供關鍵字篩選與折線圖、圓餅圖、旭日圖切換，並可設定抓取間隔。</li><li>載入 454 筆、14 欄位的 TWSE 企業碳排開放資料，支援條件篩選與 CSV 匯出。</li></ul></div>
 <div class="pic full" style="--c:#16161d"><img src="img/shop.jpg" width="1200" height="594" loading="lazy" alt="MOMO 商品價格分析儀表板，顯示 150 筆商品的價格折線圖"></div></article>
@@ -195,6 +230,35 @@ b.addEventListener('click',async()=>{
   catch{b.textContent='請手動選取左側 Email'}
   setTimeout(()=>b.textContent='複製 Email',2000);
 });
+}
+{
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,$=s=>document.querySelector(s),hero=$('header'),cv=$('#aurora'),orb=$('.orb'),c=cv.getContext('2d');
+// 流動極光：低解析繪製再用 CSS 模糊
+const W=cv.width=240,H=cv.height=135;
+const bands=[['#8fa0ff',.30,26,.23,0],['#7fe0f2',.52,22,.31,2],['#ffe88a',.80,16,.19,4],['#c3a6ff',.68,24,.27,5.2]];
+const draw=s=>{c.clearRect(0,0,W,H);for(const [col,y,w,v,p] of bands){c.beginPath();for(let x=-20;x<=W+20;x+=10)c.lineTo(x,H*y+Math.sin(x/46+s*v+p)*17+Math.sin(x/21-s*v*1.4+p)*7);c.strokeStyle=col;c.globalAlpha=.62+.2*Math.sin(s*.5+p);c.lineWidth=w;c.stroke()}};
+// 光球：滑鼠在首屏時跟隨，其餘時間自己漂移
+let on=true,raf=0,mouse=null,x=null,y=null;
+const tick=ts=>{const s=ts/1000,w=hero.clientWidth,h=hero.clientHeight;draw(s);const tx=mouse?mouse[0]:w*(.36+.2*Math.sin(s*.33)),ty=mouse?mouse[1]:h*(.4+.22*Math.sin(s*.47+1));if(x===null){x=tx;y=ty}const k=mouse?.1:.02;x+=(tx-x)*k;y+=(ty-y)*k;orb.style.transform=`translate(${x}px,${y}px) scale(${1+.06*Math.sin(s*2)})`;raf=on?requestAnimationFrame(tick):0};
+if(calm)draw(3);else{
+raf=requestAnimationFrame(tick);
+new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&!raf)raf=requestAnimationFrame(tick)}).observe(hero);
+hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){const b=hero.getBoundingClientRect();mouse=[e.clientX-b.left,e.clientY-b.top]}});
+hero.addEventListener('pointerleave',()=>mouse=null);
+// 點擊首屏空白處冒出星星
+hero.addEventListener('click',e=>{if(e.target.closest('a,button')||String(getSelection()))return;const d=document.createElement('div');d.className='star';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';d.innerHTML='<svg viewBox="0 0 70 70" aria-hidden="true"><path fill="#2438c9" d="M35 2Q36.5 20 38 32Q50 33.5 68 35Q50 36.5 38 38Q36.5 50 35 68Q33.5 50 32 38Q20 36.5 2 35Q20 33.5 32 32Q33.5 20 35 2Z"/><path fill="#ffd21f" d="M20 20Q31 31 35 32Q39 31 50 20Q39 31 38 35Q39 39 50 50Q39 39 35 38Q31 39 20 50Q31 39 32 35Q31 31 20 20Z"/></svg>';document.body.append(d);d.addEventListener('animationend',()=>d.remove())});
+// 膠卷跑馬燈：複製一份無縫循環
+const reel=$('.reel'),track=reel.firstElementChild,copy=track.firstElementChild.cloneNode(true),btn=$('.film button');
+copy.setAttribute('aria-hidden','true');copy.querySelectorAll('a').forEach(a=>a.tabIndex=-1);track.append(copy);reel.classList.add('run');btn.hidden=false;
+btn.addEventListener('click',()=>{btn.textContent=reel.classList.toggle('stop')?'繼續播放':'暫停播放'});
+// 圖片捲動浮現：只處理還在畫面下方的圖
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.pic').forEach(p=>{if(p.getBoundingClientRect().top>innerHeight){p.classList.add('wait');io.observe(p)}});
+}
+// 導覽列標示目前區塊
+const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>$(a.getAttribute('href')));let cur;
+const spy=()=>{let i=-1;secs.forEach((s,n)=>{if(s.getBoundingClientRect().top<innerHeight*.35)i=n});if(i===cur)return;cur=i;links.forEach((a,n)=>n===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));if(i>=0){const a=links[i],b=a.parentElement;b.scrollLeft=a.offsetLeft-b.offsetLeft-b.clientWidth/2+a.offsetWidth/2}};
+addEventListener('scroll',spy,{passive:true});spy();
 }
 </script>
 </body>
