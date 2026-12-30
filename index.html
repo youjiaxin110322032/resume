@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>游佳馨個人履歷</title>
+<meta name="claude:search" content="個人履歷與作品集網頁，介紹互動設計與 AI 程式開發的專案、課堂實作、技能、獎項、證照與自傳。上方有照片、簡介與 Email，專案以圖文並排呈現。版面簡潔，白底配淡紫灰與藍色。也可稱為線上履歷、求職作品集、portfolio、CV。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:only light;--bg:#fff;--ink:#16161d;--soft:#595965;--field:#e6e3ec;--line:#d5d2dc;--blue:#2438c9;--on:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:68px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Figtree,"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}img{display:block;max-width:100%;height:auto}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.band{padding:clamp(44px,6vw,84px) max(5vw,20px)}.band>*{max-width:1160px;margin-inline:auto}
+.field{background:var(--field)}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding-inline:max(5vw,20px)}
+nav div{max-width:1160px;margin:auto;display:flex;gap:clamp(18px,3vw,34px);overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;line-height:52px}nav a:hover{color:var(--blue)}
+header.band{padding-bottom:0;padding-top:clamp(32px,5vw,64px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(24px,5vw,72px);align-items:end}
+.hero>div{padding-bottom:clamp(32px,5vw,64px)}
+.hero img{width:100%;aspect-ratio:1;object-fit:cover}
+h1{font-size:clamp(42px,6.4vw,68px);font-weight:900;line-height:1.05;letter-spacing:.02em}
+h1 span{font-size:.42em;font-weight:600;letter-spacing:0;margin-left:.35em;white-space:nowrap}
+.role{font-size:clamp(19px,2.2vw,24px);font-weight:700;line-height:1.4;margin:14px 0 18px}
+.hero p:not(.role){max-width:34em}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;align-items:center}
+.act a,button{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:4px;font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;cursor:pointer}
+.act a{background:var(--blue);color:var(--on);text-decoration:none;overflow-wrap:anywhere}
+button{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+h2{font-size:clamp(28px,3.6vw,38px);font-weight:900;line-height:1.2;margin-bottom:clamp(24px,3.5vw,44px)}
+h3{font-size:clamp(20px,2.3vw,25px);font-weight:700;line-height:1.4;text-wrap:balance}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,60px);align-items:center}
+.job+.job{margin-top:clamp(44px,6vw,80px)}
+.pic{display:flex;justify-content:center;align-items:center;gap:12px;min-height:300px;padding:28px 20px;background:var(--c)}
+.pic img{min-width:0;box-shadow:0 6px 18px #0003}
+.pic.full{padding:0;min-height:0}.pic.full img{width:100%;box-shadow:none}
+.pic.three img{width:calc((100% - 24px)/3);max-width:170px}
+.pic.trip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0 0 22px;gap:18px}.pic.trip img:first-child{grid-column:1/-1;width:100%;box-shadow:none}.pic.trip img:not(:first-child){width:min(170px,100% - 14px);justify-self:end}.pic.trip img:last-child{justify-self:start}
+.date{color:var(--soft);font-size:15px}.award{display:inline-block;color:var(--blue);font-weight:700}
+.what{font-weight:500;margin:10px 0 12px}
+.dot li{position:relative;padding-left:1.1em}.dot li+li{margin-top:8px}.dot li::before{content:"";position:absolute;left:0;top:.75em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.labs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(28px,3.5vw,44px)}
+.labs figure{background:#fff;height:190px;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;margin-bottom:16px}.labs figure img{max-height:170px;min-width:0;object-fit:contain}
+.labs h3{font-size:19px;margin-bottom:6px}.more{margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5vw,72px)}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px clamp(28px,5vw,72px)}
+dt{font-weight:700;font-size:18px;margin-bottom:4px}
+.aw li{display:grid;grid-template-columns:4em 8.5em minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--line)}.aw li:last-child{border-bottom:1px solid var(--line)}
+.aw b{font-weight:700}.aw .top b{color:var(--blue)}.aw span:first-child{color:var(--soft)}
+#education .two{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.cert{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:36px}.cert li{padding:9px 0;border-top:1px solid var(--line)}.sub{font-size:22px;font-weight:700;margin-bottom:16px}
+.bio{columns:2;column-gap:clamp(36px,5vw,72px)}.bio p{break-inside:avoid;margin-bottom:1.1em}
+footer h2{margin-bottom:12px}
+@media(max-width:760px){.hero,.job,.two,#education .two{grid-template-columns:minmax(0,1fr)}.hero{gap:0}.hero>div{padding-bottom:28px}.hero img{max-width:400px;margin:auto}.job .pic{order:-1;min-height:0}.bio{columns:1}.aw li{grid-template-columns:3em minmax(0,1fr)}.aw li>:last-child{grid-column:2}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav,button{display:none}.job,.labs>div,.aw li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="band field"><div class="hero">
+<div>
+<h1>游佳馨<span>Cindy</span></h1>
+<p class="role">互動設計 × AI 程式開發</p>
+<p>國立臺北教育大學互動設計碩二生，將 AI 與互動網頁融入碩士論文研究，並參與經濟部「115 年度 AI 新秀計畫」300 小時培訓。熟悉 Python、LLM、RAG 與向量資料庫開發，也能從使用者需求訪談一路做到介面設計。</p>
+<div class="act"><a href="mailto:abc11032203@gmail.com">abc11032203@gmail.com</a><button id="copy" type="button" aria-live="polite">複製 Email</button></div>
+</div>
+<img src="img/photo.jpg" width="359" height="359" alt="游佳馨的半身照，穿著深色西裝外套與領帶">
+</div></header>
+<nav aria-label="頁面導覽"><div><a href="#projects">專案</a><a href="#labs">課堂實作</a><a href="#skills">技能</a><a href="#awards">獎項</a><a href="#education">學歷與證照</a><a href="#about">自傳</a></div></nav>
+<main>
+<section class="band" id="projects"><h2>專案經歷</h2>
+
+<article class="job"><div><p class="date">2025.09–2026.05</p><h3>LIFETOON 青少年自我認同學習 App</h3><span class="award">2026 新一代設計展產學合作 金獎</span>
+<p class="what">互動介面（UI／Dashboard）與生成式 AI 串接</p>
+<ul class="dot"><li>負責應用程式互動介面與視覺化儀表板設計，並串接生成式 AI 模型（Gemini API），打造個人化的青少年引導學習與互動回饋體驗。</li><li>結合使用者需求訪談，將自我認知理論轉化為 App 功能。</li></ul></div>
+<div class="pic full" style="--c:#f5b83d"><img src="img/lifetoon.jpg" width="312" height="204" alt="LIFETOON App 的多個手機畫面，黃色背景"></div></article>
+
+<article class="job"><div><p class="date">2026.09–2027.01</p><h3>應用生成式 AI 拍貼機於品牌互動體驗之創作研究</h3><span class="award">碩士論文研究</span>
+<p class="what">生成式 AI 影像串接、使用者互動體驗設計、實體互動裝置整合</p>
+<ul class="dot"><li>探索生成式 AI 導入實體拍貼機的商業應用，整合相機擷取、AI 風格轉換生成與即時介面回饋流程。</li><li>透過使用者體驗研究與原型測試優化互動體驗，驗證生成式 AI 在線下品牌行銷場域的技術落地與互動成效。</li></ul></div>
+<div class="pic three" style="--c:#efc3cd"><img src="img/booth1.jpg" width="216" height="382" alt="拍貼機起始畫面：客廳咖啡互動拍貼體驗"><img src="img/booth3.jpg" width="212" height="382" alt="拍貼機畫面：選擇專屬相框"><img src="img/booth2.jpg" width="213" height="384" alt="拍貼機畫面：選擇 AI 畫風"></div></article>
+
+<article class="job"><div><p class="date">2026.10–2027.01</p><h3>經濟部產業發展署 115 年度 AI 新秀計畫</h3><span class="award">300 小時培訓</span>
+<p class="what">Python 與大數據處理、電腦視覺與瑕疵檢測、機器學習、GenAI</p>
+<ul class="dot"><li>AI 影像檢測專題：運用 Python、OpenCV 進行影像前處理與資料擴增，以 YOLOv8 訓練偵測模型，評估精準度與召回率；並以影像縫合技術拼接無人機拍攝的風機葉片畫面，使用 ByteTrack 完成物件追蹤與計數。</li><li>企業知識庫原型：以 Python 搭配 LLM、RAG 架構與向量資料庫（FAISS／Chroma）建立問答系統，並打造視覺化互動查詢介面。</li></ul></div>
+<div class="pic" style="--c:#cfc6ee"><img src="img/tnr.jpg" width="300" height="180" alt="專題封面：AI 辨識未剪耳浪貓，打造人與動物共生智慧社區"></div></article>
+
+<article class="job"><div><p class="date">2025.10–2025.11</p><h3>Next Stop 智慧旅遊</h3><span class="award">2025 觀光盃 Open Data 黑客松 佳作</span>
+<p class="what">LINE 聊天機器人、LIFF 網頁介面開發、政府 Open Data API 串接</p>
+<ul class="dot"><li>以 LINE 為主要操作介面並開發 LIFF 網頁，串接政府 Open Data API，打造直覺流暢的對話式旅遊助理。</li><li>整合「AI 行程規劃」、「我的行程」、「景點推薦」與「旅遊回憶錄」四大核心模組，提供從行前規劃到旅程結束的一站式體驗。</li></ul></div>
+<div class="pic trip" style="--c:#123a5e"><img src="img/nextstop.jpg" width="653" height="384" alt="Next Stop 主視覺：黃昏湖畔公路上的彩色旅行巴士"><img src="img/trip1.jpg" width="216" height="384" alt="AI 產生的台南安平老街一日遊行程卡"><img src="img/trip2.jpg" width="216" height="384" alt="AI 產生的台中歌劇院兩日遊行程卡"></div></article>
+
+<article class="job"><div><p class="date">2025.08–2025.10</p><h3>侯硐貓村貓臉辨識系統</h3><span class="award">正修全國創新創意設計大賽 第三名</span>
+<p class="what">影像資料集前處理、KNN 貓臉辨識模型訓練</p>
+<ul class="dot"><li>負責流浪貓影像資料蒐集、前處理與 KNN 辨識模型訓練，解決多隻貓咪外觀特徵相似的辨識問題。</li><li>透過辨識結果自動對應貓咪結紮狀態、姓名與生活習慣資料，協助在地志工、動保單位系統化管理貓隻數量並落實動物保護。</li></ul></div>
+<div class="pic full" style="--c:#fbf6d8"><img src="img/houtong.jpg" width="301" height="169" alt="侯硐貓村數位觀光模組化指南的主視覺與手機畫面"></div></article>
+
+<article class="job"><div><p class="date">2025.11–2025.12</p><h3>停車場自動偵測開關閘門</h3><span class="award">嵌入式軟硬體整合實作</span>
+<p class="what">Arduino／ESP32 微控制器、光遮斷器感測、RFID 身分辨識</p>
+<ul class="dot"><li>運用 Arduino／ESP32 結合光遮斷器與 RFID 模組，實作車輛進出自動偵測、身分驗證與閘門馬達控制邏輯。</li><li>完整經歷硬體接線、感測器訊號除錯與即時控制流程開發。</li></ul></div>
+<div class="pic full" style="--c:#2b57b8"><img src="img/parking.jpg" width="324" height="176" alt="麵包板上的 Arduino 電路、LCD 螢幕與 RFID 感應"></div></article>
+</section>
+
+<section class="band field" id="labs"><h2>課堂實作</h2>
+<div class="labs">
+<div><figure><img src="img/pcb.jpg" width="240" height="126" alt="兩張電路板比對，差異處以紅框標出"></figure><h3>PCB 影像差異檢測</h3><p>不訓練模型，以傳統電腦視覺找出電路板差異：SIFT 與 FLANN 比對特徵、RANSAC 估算透視變換完成對齊，再用 SSIM 計算差異，經形態學處理與連通區分析後框出位置。</p></div>
+<div><figure><img src="img/stand.jpg" width="236" height="189" alt="站立時判定為 Normal 的骨架偵測畫面"><img src="img/fall.jpg" width="236" height="186" alt="倒地時顯示 WARNING: FALL DETECTED 的畫面"></figure><h3>YOLOv8 Pose 跌倒偵測</h3><p>依骨架關鍵點的角度變化、重心高度驟降與邊界框寬高比判斷跌倒，並加上維持時間門檻，避免彎腰或蹲下造成誤報；符合條件時框線轉紅並觸發警報。</p></div>
+<div><figure><img src="img/tree.jpg" width="362" height="187" alt="隨機森林中第一棵決策樹的視覺化"></figure><h3>良率／產量預測</h3><p>機器學習應用練習，包含特徵標準化前後的分佈比較、SVC 決策邊界視覺化，以及隨機森林決策樹。</p></div>
+</div>
+<p class="more"><b>OpenCV 移動偵測：</b>以 MOG2 演算法持續估計背景、分離前景，濾除面積過小的輪廓後，合併標示所有移動區域。</p>
+</section>
+
+<section class="band" id="skills"><h2>技能</h2><dl>
+<div><dt>生成式 AI 與自動化開發</dt><dd>LLM API 串接、LangChain、RAG 基礎架構、向量資料庫（FAISS／Chroma）、FastAPI、n8n 自動化工作流</dd></div>
+<div><dt>電腦視覺與 AI 模型</dt><dd>Python、OpenCV、YOLOv8、KNN、CNN</dd></div>
+<div><dt>介面設計與前端開發</dt><dd>Figma UI／UX 設計、Dashboard 視覺化介面、HTML／CSS／JS、LIFF 網頁、WordPress、Git／GitHub</dd></div>
+<div><dt>嵌入式硬體與 IoT 整合</dt><dd>Arduino、ESP32、Raspberry Pi（基礎）、光遮斷器與 RFID 感測應用、RESTful API、MQTT 概念</dd></div>
+<div><dt>遊戲、3D 與互動裝置</dt><dd>Unity、Unreal Engine、Maya、Blender、TouchDesigner、AR／VR、臉部表情辨識、流體視覺特效</dd></div>
+<div><dt>AI 工具與多媒體創作</dt><dd>Claude、Cursor、GitHub Copilot、Midjourney、Stable Diffusion、Suno，建置超過 50 種 AI 生成工作流</dd></div>
+</dl></section>
+
+<section class="band field" id="awards"><h2>獎項與經歷</h2><ul class="aw">
+<li class="top"><span>2026</span><b>金獎</b><a href="https://www.yodex.com.tw/yodex/exhibit/592">新一代設計展產學合作（LIFETOON）</a></li>
+<li class="top"><span>2026</span><b>設計獎</b><span>新一代設計展數位互動類</span></li>
+<li class="top"><span>2025</span><b>第一名</b><a href="https://www.facebook.com/story.php?story_fbid=122256467216147916&amp;id=61554437498081">CULTECH+1 文化科技共創集智創意競賽（鄒族ㄟ交趾陶）</a></li>
+<li class="top"><span>2024</span><b>第一名</b><a href="https://bic.chihlee.edu.tw/p/405-1044-117679,c5601.php?Lang=zh-tw">全國 CSTAR 創新創業大賽（AI 虛擬學伴計畫）</a></li>
+<li><span>2025</span><b>第三名</b><span>正修全國創新創意設計大賽（侯硐貓村貓臉辨識系統）</span></li>
+<li><span>2025</span><b>獲 50 萬元</b><span>教育部青年發展署 U-Start 創新創業計畫第一階段</span></li>
+<li><span>2024</span><b>獲 10 萬元</b><a href="https://ssp.moe.gov.tw/cases/1018">大專院校創業實戰模擬平台獲選團隊（智學啟航）</a></li>
+<li><span>2025</span><b>特邀永續團隊</b><span>聯合國青年永續發展論壇（愛學伴）</span></li>
+<li><span>2025</span><b>佳作</b><span>觀光盃 Open Data 黑客松</span></li>
+<li><span>2024</span><b>點子獎</b><span>數位發展部點子松創新提案競賽</span></li>
+<li><span>2024</span><b>佳作</b><span>全國扶輪盃創新創業大賽</span></li>
+<li><span>2022</span><b>優等</b><span>全國致青春創新創業大賽</span></li>
+<li><span></span><b>入圍</b><span>金點概念設計獎數位互動組</span></li>
+<li><span>2023</span><b>競賽司儀</b><span>致青春／CSTAR，連續三屆</span></li>
+</ul></section>
+
+<section class="band" id="education"><h2>學歷與證照</h2><div class="two">
+<div><p class="sub">國立臺北教育大學</p><p>數位科技設計學系 玩具與遊戲設計碩士班<br>互動設計組，碩士就讀中</p><p class="date">2024.09–2027.06</p></div>
+<ul class="cert"><li>Microsoft Azure AI Fundamentals（AI-900）</li><li>ITE 數位內容遊戲美術專業人員</li><li>ITE 數位內容遊戲企劃專業人員</li><li>MOS Associate Master</li><li>MOS Expert（Office 2019）</li><li>MOS Associate（Office 2019）</li><li>MOS Word Expert（Office 2019）</li><li>MOS Excel Expert（Office 2019）</li><li>MOS PowerPoint Specialist（Office 2019）</li><li>TQC+ 基礎創意 App 程式設計</li><li>PVQC 專業英文詞彙與 PELC 聽力 北區賽第四名</li></ul>
+</div></section>
+
+<section class="band field" id="about"><h2>自傳</h2><div class="bio">
+<p>我對使用者介面設計、網頁前端開發與 AI 應用抱有熱忱，喜歡將想法轉化為實際可操作的作品。在學習與專案實作中，我逐步累積設計、程式開發及系統串接經驗，希望打造兼具視覺美感與實用性的數位產品。</p>
+<p>在介面設計與網頁開發方面，我能使用 Figma 進行 UI／UX 介面視覺設計，並具備 HTML、CSS 與 WordPress 的使用經驗，也接觸 Git、GitHub 進行版本管理。我重視畫面呈現與操作流程之間的關係，希望讓設計除了美觀，也能協助使用者清楚理解資訊、順利完成操作。</p>
+<p>除了網頁領域，我也接觸 Unity、Unreal Engine，以及 Maya、Blender 等遊戲開發與 3D 製作工具。這些學習經驗讓我有機會從不同角度理解數位內容的製作過程，並拓展對互動設計與視覺呈現的想像。</p>
+<p>在 AI 專案方面，我曾參與「AI Tourgether」，並於交通部觀光署觀光盃獲得佳作。這段經驗讓我更關注如何將 AI 技術結合實際需求，發展成具有應用價值的服務。我也具備自架小型伺服器、API 串接及 AI 聊天機器人串接經驗，掌握基本 Python 語法，並有 LangChain 與 RAG 的實作經驗，持續探索語言模型與資料檢索的整合方式。</p>
+<p>在日常學習與開發中，我能順暢使用 Claude、Cursor、n8n 等工具，協助程式開發、資料整理與流程自動化。我將這些工具視為實作與學習的輔助，也持續加強基礎能力，希望更清楚理解工具產出的內容，並判斷是否符合專案需求。</p>
+<p>我希望投入前端開發、UI／UX 設計或 AI 應用整合相關工作，發揮跨領域學習與實作的經驗。我願意持續精進技術、理解使用者需求，並在團隊合作中累積經驗，將設計與技術整合為具體成果。</p>
+</div></section>
+</main>
+<footer class="band"><h2>聯絡我</h2><p>歡迎來信：<a href="mailto:abc11032203@gmail.com">abc11032203@gmail.com</a></p></footer>
+<script>
+{
+const b=document.getElementById('copy');
+b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('abc11032203@gmail.com');b.textContent='已複製'}
+  catch{b.textContent='請手動選取左側 Email'}
+  setTimeout(()=>b.textContent='複製 Email',2000);
+});
+}
+</script>
+</body>
+</html>
