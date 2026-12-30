@@ -53,7 +53,7 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr
 dt{font-weight:700;font-size:18px;margin-bottom:4px}
 .aw li{display:grid;grid-template-columns:4em 8.5em minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--line)}.aw li:last-child{border-bottom:1px solid var(--line)}
 .aw b{font-weight:700}.aw .top b{color:var(--blue)}.aw span:first-child{color:var(--soft)}
-#education .two{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.cert{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:36px}.cert li{padding:9px 0;border-top:1px solid var(--line)}.sub{font-size:22px;font-weight:700;margin-bottom:16px}#work{padding-bottom:0}.en{color:var(--soft);font-weight:500}
+#education .two{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.cert{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:36px}.cert li{padding:9px 0;border-top:1px solid var(--line)}.sub{font-size:22px;font-weight:700;margin-bottom:16px}.date+.sub{margin-top:32px}#work{padding-bottom:0}.en{color:var(--soft);font-weight:500}
 .bio{columns:2;column-gap:clamp(36px,5vw,72px)}.bio p{break-inside:avoid;margin-bottom:1.1em}
 footer h2{margin-bottom:12px}
 /* 特效 */
@@ -114,7 +114,7 @@ nav{background:#ffffffd9;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur
 <li><a href="#shop"><img src="img/shop.jpg" width="1200" height="594" alt=""><span>電商爬蟲與數據瀏覽器</span></a></li>
 </ul></div></div><button type="button" hidden>暫停播放</button></div>
 <section class="band" id="projects"><h2>專案經歷</h2>
-
+<div id="projectList">
 <article class="job" id="lifetoon"><div><p class="date">2025.09–2026.05</p><h3>LIFETOON 青少年自我認同學習 App</h3><span class="award">2026 新一代設計展產學合作 金獎</span>
 <p class="what">互動介面（UI／Dashboard）與生成式 AI 串接</p>
 <ul class="dot"><li>負責應用程式互動介面與視覺化儀表板設計，並串接生成式 AI 模型（Gemini API），打造個人化的青少年引導學習與互動回饋體驗。</li><li>結合使用者需求訪談，將自我認知理論轉化為 App 功能。</li></ul></div>
@@ -149,11 +149,11 @@ nav{background:#ffffffd9;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur
 <p class="what">Arduino／ESP32 微控制器、光遮斷器感測、RFID 身分辨識</p>
 <ul class="dot"><li>運用 Arduino／ESP32 結合光遮斷器與 RFID 模組，實作車輛進出自動偵測、身分驗證與閘門馬達控制邏輯。</li><li>完整經歷硬體接線、感測器訊號除錯與即時控制流程開發。</li></ul></div>
 <div class="pic full" style="--c:#2b57b8"><img src="img/parking.jpg" width="324" height="176" alt="麵包板上的 Arduino 電路、LCD 螢幕與 RFID 感應"></div></article>
-</section>
+</div></section>
 
 <section class="band field" id="labs"><h2>專案實作</h2>
 <p class="lead">以下作品皆於經濟部 AI 新秀計畫（金屬中心）培訓期間完成，涵蓋數據工程、知識庫、AI Agent 與電腦視覺。</p>
-<article class="job" id="rag"><div><h3>多策略 RAG 知識庫 × LINE 推播</h3><span class="award">165 個文件片段，0.75–1.35 秒生成回答</span>
+<div id="labList"><article class="job" id="rag"><div><h3>多策略 RAG 知識庫 × LINE 推播</h3><span class="award">165 個文件片段，0.75–1.35 秒生成回答</span>
 <p class="what">ChromaDB、multilingual-e5-small、RRF 混合檢索、LINE Messaging API、Streamlit</p>
 <ul class="dot"><li>針對企業規範文件繁多、一般 LLM 容易產生幻覺的問題，建構結合語意與關鍵字的 RRF 混合檢索問答系統。</li><li>回答附引用頁碼可溯源，並能自動推播 500 字內的摘要到 LINE，或匯出 Word／CSV 報表。</li></ul></div>
 <div class="pic full" style="--c:#16161d"><img src="img/rag.jpg" width="1200" height="710" loading="lazy" alt="RAG 問答系統的回答畫面，附字數統計與參考片段"></div></article>
@@ -169,6 +169,7 @@ nav{background:#ffffffd9;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur
 <p class="what">Python 爬蟲、Requests／Web API、Streamlit</p>
 <ul class="dot"><li>自動爬取 PChome 100 筆與 MOMO 150 筆商品價格，提供關鍵字篩選與折線圖、圓餅圖、旭日圖切換，並可設定抓取間隔。</li><li>載入 454 筆、14 欄位的 TWSE 企業碳排開放資料，支援條件篩選與 CSV 匯出。</li></ul></div>
 <div class="pic full" style="--c:#16161d"><img src="img/shop.jpg" width="1200" height="594" loading="lazy" alt="MOMO 商品價格分析儀表板，顯示 150 筆商品的價格折線圖"></div></article>
+</div>
 <div class="labs">
 <div><figure><img src="img/pcb.jpg" width="888" height="443" loading="lazy" alt="兩張 MAX14721 電路板比對，三處差異以紅框標出"></figure><h3>PCB 影像差異檢測</h3><p>不訓練模型，以 SIFT 特徵匹配與 RANSAC 透視對齊解決拍攝角度偏移，再用 SSIM 找出差異。在 MAX14721 測試板上框出 3 處元件與字樣差異。</p></div>
 <div><figure><img src="img/predict.jpg" width="1129" height="445" loading="lazy" alt="Lasso 與 XGBoost 的預測值與真實值散佈圖"></figure><h3>機器學習預測</h3><p>比較 Lasso 與 XGBoost 迴歸模型，R² 分別為 0.796 與 0.829；另練習特徵標準化、SVC 決策邊界與隨機森林。</p></div>
@@ -207,7 +208,7 @@ nav{background:#ffffffd9;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur
 </ul></section>
 
 <section class="band" id="education"><h2>學歷與證照</h2><div class="two">
-<div><p class="sub">國立臺北教育大學</p><p>數位科技設計學系 玩具與遊戲設計碩士班<br>互動設計組，碩士就讀中</p><p class="date">2024.09–2027.06</p></div>
+<div id="school"><p class="sub">國立臺北教育大學</p><p>數位科技設計學系 玩具與遊戲設計碩士班<br>互動設計組，碩士就讀中</p><p class="date">2024.09–2027.06</p></div>
 <ul class="cert"><li>Microsoft Azure AI Fundamentals（AI-900）</li><li>ITE 數位內容遊戲美術專業人員</li><li>ITE 數位內容遊戲企劃專業人員</li><li>MOS Associate Master</li><li>MOS Expert（Office 2019）</li><li>MOS Associate（Office 2019）</li><li>MOS Word Expert（Office 2019）</li><li>MOS Excel Expert（Office 2019）</li><li>MOS PowerPoint Specialist（Office 2019）</li><li>TQC+ 基礎創意 App 程式設計</li><li>PVQC 專業英文詞彙與 PELC 聽力 北區賽第四名</li></ul>
 </div></section>
 
@@ -225,13 +226,14 @@ nav{background:#ffffffd9;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur
 {
 const b=document.getElementById('copy');
 b.addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText('abc11032203@gmail.com');b.textContent='已複製'}
+  try{await navigator.clipboard.writeText(document.querySelector('.act a').textContent);b.textContent='已複製'}
   catch{b.textContent='請手動選取左側 Email'}
   setTimeout(()=>b.textContent='複製 Email',2000);
 });
 }
 {
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,$=s=>document.querySelector(s),hero=$('header'),cv=$('#aurora'),c=cv.getContext('2d');
+const now={};let film=()=>{},reveal=()=>{};
 // 流動極光：低解析繪製再用 CSS 模糊
 const W=cv.width=240,H=cv.height=135;
 const bands=[['#8fa0ff',.30,26,.23,0],['#7fe0f2',.52,22,.31,2],['#ffe88a',.80,16,.19,4],['#c3a6ff',.68,24,.27,5.2]];
@@ -244,17 +246,64 @@ new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&!raf)raf=requestAnima
 // 點擊首屏空白處冒出星星
 hero.addEventListener('click',e=>{if(e.target.closest('a,button')||String(getSelection()))return;const d=document.createElement('div');d.className='star';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';d.innerHTML='<svg viewBox="0 0 70 70" aria-hidden="true"><path fill="#2438c9" d="M35 2Q36.5 20 38 32Q50 33.5 68 35Q50 36.5 38 38Q36.5 50 35 68Q33.5 50 32 38Q20 36.5 2 35Q20 33.5 32 32Q33.5 20 35 2Z"/><path fill="#ffd21f" d="M20 20Q31 31 35 32Q39 31 50 20Q39 31 38 35Q39 39 50 50Q39 39 35 38Q31 39 20 50Q31 39 32 35Q31 31 20 20Z"/></svg>';document.body.append(d);d.addEventListener('animationend',()=>d.remove())});
 // 膠卷跑馬燈：複製一份無縫循環
-const reel=$('.reel'),track=reel.firstElementChild,copy=track.firstElementChild.cloneNode(true),btn=$('.film button');
-copy.setAttribute('aria-hidden','true');copy.querySelectorAll('a').forEach(a=>a.tabIndex=-1);track.append(copy);reel.classList.add('run');btn.hidden=false;
+const reel=$('.reel'),track=reel.firstElementChild,btn=$('.film button');
+film=()=>{const ul=track.firstElementChild;while(track.children[1])track.lastChild.remove();$('.film').hidden=!ul.children.length;reel.classList.remove('run');const run=ul.scrollWidth>innerWidth;btn.hidden=!run;if(!run)return;const copy=ul.cloneNode(true);copy.setAttribute('aria-hidden','true');copy.querySelectorAll('a').forEach(a=>a.tabIndex=-1);track.append(copy);reel.classList.add('run')};
 btn.addEventListener('click',()=>{btn.textContent=reel.classList.toggle('stop')?'繼續播放':'暫停播放'});
 // 圖片捲動浮現：只處理還在畫面下方的圖
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
-document.querySelectorAll('.pic').forEach(p=>{if(p.getBoundingClientRect().top>innerHeight){p.classList.add('wait');io.observe(p)}});
+reveal=root=>root.querySelectorAll('.pic').forEach(p=>{if(p.getBoundingClientRect().top>innerHeight){p.classList.add('wait');io.observe(p)}});
 }
 // 導覽列標示目前區塊
 const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>$(a.getAttribute('href')));let cur;
-const spy=()=>{let i=-1;secs.forEach((s,n)=>{if(s.getBoundingClientRect().top<innerHeight*.35)i=n});if(i===cur)return;cur=i;links.forEach((a,n)=>n===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));if(i>=0){const a=links[i],b=a.parentElement;b.scrollLeft=a.offsetLeft-b.offsetLeft-b.clientWidth/2+a.offsetWidth/2}};
+const spy=()=>{let i=-1;secs.forEach((s,n)=>{if(!s.hidden&&s.getBoundingClientRect().top<innerHeight*.35)i=n});if(i===cur)return;cur=i;links.forEach((a,n)=>n===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));if(i>=0){const a=links[i],b=a.parentElement;b.scrollLeft=a.offsetLeft-b.offsetLeft-b.clientWidth/2+a.offsetWidth/2}};
 addEventListener('scroll',spy,{passive:true});spy();
+// ── Google Sheet 同步：SHEET 填試算表 ID；讀不到時維持網頁原本內容 ──
+const SHEET='';
+const esc=s=>String(s??'').trim().replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const lines=s=>String(s??'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+const link=u=>/^(https?:\/\/|mailto:|#)/i.test(u=String(u??'').trim())?esc(u):'';
+const drive=/^https:\/\/(?:drive|docs)\.google\.com\/(?:file\/d\/|(?:open|uc|thumbnail)\?(?:[^#]*&)?id=)([\w-]+)/;
+const pic=u=>{u=String(u??'').trim();const d=u.match(drive);return d?`https://drive.google.com/thumbnail?id=${d[1]}&amp;sz=w1600`:/^(https:\/\/|img\/)/i.test(u)?esc(u):''};
+const size={};document.querySelectorAll('img').forEach(i=>size[i.getAttribute('src')]=[i.getAttribute('width'),i.getAttribute('height')]);
+const img=(u,alt)=>{const s=pic(u);return s?`<img src="${s}"${size[s]?` width="${size[s][0]}" height="${size[s][1]}"`:''} loading="lazy" alt="${esc(alt)}">`:''};
+const imgs=r=>{const a=String(r['圖片說明']??'').split(/\r?\n/);return lines(r['圖片']).map((u,i)=>img(u,a[i])).join('')};
+const opt=(s,f)=>String(s??'').trim()?f(esc(s)):'';
+const kind={'滿版':' full','三張並排':' three','一大兩小':' trip'};
+const job=r=>{const p=imgs(r),u=link(r['連結網址']),c=String(r['底色']??'').trim();return `<article class="job" id="${r.id}"><div>${opt(r['時間'],s=>`<p class="date">${s}</p>`)}<h3>${esc(r['標題'])}</h3>${opt(r['獎項或成果'],s=>`<span class="award">${s}</span>`)}${opt(r['技術'],s=>`<p class="what">${s}</p>`)}${lines(r['重點']).length?`<ul class="dot">${lines(r['重點']).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${u?`<p class="see"><a href="${u}">${esc(r['連結文字'])||u}</a></p>`:''}</div>${p?`<div class="pic${kind[String(r['圖片版型']??'').trim()]||''}" style="--c:${/^#[0-9a-f]{3,8}$/i.test(c)?c:'#e6e3ec'}">${p}</div>`:''}</article>`};
+const card=r=>`<div${r['代號']||r['膠卷名稱']?` id="${r.id}"`:''}>${opt(r['圖片'],()=>`<figure>${imgs(r)}</figure>`)}<h3>${esc(r['標題'])}</h3><p>${lines(r['重點']).map(esc).join('<br>')}</p></div>`;
+// 每個分頁：必要欄位＋產生各區塊 HTML
+const tabs={
+'基本資料':['欄位',rows=>{const d=Object.fromEntries(rows.map(r=>[r['欄位'].trim(),String(r['內容']??'').trim()])),t=(q,v)=>{const e=$(q);if(v!==undefined&&e.textContent.trim()!==v)e.textContent=v};
+  if(d['姓名']&&$('h1').firstChild.data!==d['姓名']){$('h1').firstChild.data=d['姓名'];document.title=d['姓名']+'個人履歷'}
+  t('h1 span',d['英文名']);t('.role',d['標語']);t('.role+p',d['簡介']);t('#labs .lead',d['專案實作說明']);
+  if(d['其他影像處理練習']!==undefined){$('.more').lastChild.data=d['其他影像處理練習'];$('.more').hidden=!d['其他影像處理練習']}
+  if(d['聯絡文字']!==undefined)$('footer p').firstChild.data=d['聯絡文字'];
+  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d['Email']||''))document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.href='mailto:'+d['Email'];a.textContent=d['Email']});
+  const h=$('.hero img'),p=pic(d['照片']).replace(/&amp;/g,'&');if(p&&h.getAttribute('src')!==p)h.src=p;if(d['照片說明'])h.alt=d['照片說明'];
+}],
+'工作經歷':['公司',r=>({'#work .two':r.map(x=>`<div>${opt(x['時間'],s=>`<p class="date">${s}</p>`)}<h3>${esc(x['公司'])}</h3>${opt(x['英文名'],s=>`<p class="en" lang="en">${s}</p>`)}${opt(x['職稱'],s=>`<p class="award">${s}</p>`)}<p>${esc(x['說明'])}</p></div>`).join('')})],
+'專案':['標題',r=>{const used=new Set;r.forEach((x,i)=>{let d=String(x['代號']??'').trim();if(!/^[a-z][\w-]*$/i.test(d)||used.has(d)||document.getElementById(d)?.matches('section'))d='p'+(i+1);used.add(x.id=d)});const of=k=>r.filter(x=>String(x['區塊']??'').trim()===k);
+  return{'#projectList':of('專案經歷').map(job).join(''),'#labList':of('專案實作').map(job).join(''),'.labs':of('小卡片').map(card).join(''),
+  '.reel ul':r.filter(x=>String(x['膠卷名稱']??'').trim()).map(x=>`<li><a href="#${x.id}">${img(lines(x['膠卷圖片'])[0]||lines(x['圖片'])[0],'')}<span>${esc(x['膠卷名稱'])}</span></a></li>`).join('')}}],
+'技能':['類別',r=>({'#skills dl':r.map(x=>`<div><dt>${esc(x['類別'])}</dt><dd>${esc(x['內容'])}</dd></div>`).join('')})],
+'獎項':['獎項',r=>({'.aw':r.map(x=>{const u=link(x['連結']);return `<li${String(x['重點標示']??'').trim()==='是'?' class="top"':''}><span>${esc(x['年份'])}</span><b>${esc(x['獎項'])}</b>${u?`<a href="${u}">${esc(x['說明'])}</a>`:`<span>${esc(x['說明'])}</span>`}</li>`}).join('')})],
+'學歷':['學校',r=>({'#school':r.map(x=>`<p class="sub">${esc(x['學校'])}</p><p>${lines(x['說明']).map(esc).join('<br>')}</p><p class="date">${esc(x['時間'])}</p>`).join('')})],
+'證照':['名稱',r=>({'.cert':r.map(x=>`<li>${esc(x['名稱'])}</li>`).join('')})],
+'自傳':['段落',r=>({'.bio':r.map(x=>`<p>${esc(x['段落'])}</p>`).join('')})]};
+const parse=t=>{const out=[];let row=[],v='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){v+='"';i++}else q=false}else v+=ch}else if(ch==='"')q=true;else if(ch===','){row.push(v);v=''}else if(ch==='\n'){row.push(v);out.push(row);row=[];v=''}else if(ch!=='\r')v+=ch}if(v||row.length){row.push(v);out.push(row)}const h=(out.shift()||[]).map(x=>x.trim());return{h,rows:out.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??''])))}};
+const norm=h=>{const t=document.createElement('template');t.innerHTML=h;return t.innerHTML.replace(/ (width|height|loading)="[^"]*"/g,'').replace(/>\s+/g,'>').replace(/\s+</g,'<').trim()};
+['#work .two','#projectList','#labList','.labs','.reel ul','#skills dl','.aw','#school','.cert','.bio'].forEach(q=>now[q]=norm($(q).innerHTML));
+film();reveal(document);
+const apply=(name,csv)=>{const[key,make]=tabs[name],{h,rows}=parse(csv);
+  // 找不到分頁時 Google 會回傳第一個分頁，所以先核對標題列
+  if(!h.includes(key)||(name!=='基本資料'&&!h.includes('顯示')))return;
+  const out=make(rows.filter(r=>r[key].trim()&&String(r['顯示']??'').trim()!=='否'));
+  for(const[q,html]of Object.entries(out||{})){const n=norm(html);if(n===now[q])continue;now[q]=n;const e=$(q);e.innerHTML=html;if(q==='.reel ul')film();else reveal(e)}
+  for(const[id,q]of Object.entries({work:['#work .two'],projects:['#projectList'],labs:['#labList','.labs'],skills:['#skills dl'],awards:['.aw'],education:['#school','.cert'],about:['.bio']})){const none=q.every(x=>!now[x]);$('#'+id).hidden=none;$(`nav a[href="#${id}"]`).hidden=none}
+};
+const seen={};let busy=false;
+const sync=async()=>{if(busy)return;busy=true;await Promise.all(Object.keys(tabs).map(async n=>{try{const r=await fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(n)}`,{cache:'no-store'});if(!r.ok||!/csv/.test(r.headers.get('content-type')))return;const t=await r.text();if(t!==seen[n]){seen[n]=t;apply(n,t)}}catch{}}));busy=false;spy()};
+if(SHEET){sync();addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});setInterval(()=>{if(!document.hidden)sync()},60000)}
 }
 </script>
 </body>
