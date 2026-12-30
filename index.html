@@ -58,8 +58,7 @@ dt{font-weight:700;font-size:18px;margin-bottom:4px}
 footer h2{margin-bottom:12px}
 /* 特效 */
 header.band{position:relative;overflow:hidden}.hero{position:relative;z-index:1}
-#aurora{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);max-width:none;filter:blur(26px);pointer-events:none}
-.orb{position:absolute;left:0;top:0;width:190px;height:190px;margin:-95px 0 0 -95px;max-width:none!important;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff 0,#ffe45c 17%,#ffe45c66 32%,#5fd8ff4d 48%,#7a6cff26 62%,#7a6cff00 71%)}
+#aurora{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);max-width:none;filter:blur(30px);opacity:.42;pointer-events:none}
 .star{position:fixed;z-index:3;width:44px;height:44px;margin:-22px 0 0 -22px;pointer-events:none;animation:star 2.6s ease-out forwards}
 @keyframes star{0%{opacity:0;transform:scale(.2)}14%{opacity:1;transform:scale(1.1) rotate(50deg)}70%{opacity:1}100%{opacity:0;transform:scale(.7) rotate(300deg)}}
 nav{background:#ffffffd9;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}nav a{background:linear-gradient(var(--blue),var(--blue)) 0 100%/0 3px no-repeat;transition:background-size .3s,color .25s}nav a[aria-current]{color:var(--blue);background-size:100% 3px}
@@ -78,13 +77,13 @@ nav{background:#ffffffd9;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur
 .pic{overflow:hidden}.pic img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.pic:hover img{transform:scale(1.035)}
 .pic.wait{opacity:0;transform:translateY(36px)}.pic{transition:opacity .7s,transform .8s cubic-bezier(.2,.7,.2,1)}
 .act a,.act button{transition:transform .2s,box-shadow .2s}.act a:hover{transform:translateY(-2px);box-shadow:0 8px 24px #2438c959}.act button:hover{transform:translateY(-2px)}
-@media(max-width:760px){.reel a{width:176px;height:122px}.orb{width:150px;height:150px;margin:-75px 0 0 -75px}.labs figure{height:auto}.hero,.job,.two,#education .two{grid-template-columns:minmax(0,1fr)}.hero{gap:0}.hero>div{padding-bottom:28px}.hero img{max-width:400px;margin:auto}.job .pic{order:-1;min-height:0}.bio{columns:1}.aw li{grid-template-columns:3em minmax(0,1fr)}.aw li>:last-child{grid-column:2}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.orb{display:none}}
-@media print{nav,button,.film,.film button,#aurora,.orb{display:none}.pic.wait{opacity:1;transform:none}.job,.labs>div,.aw li{break-inside:avoid}}
+@media(max-width:760px){.reel a{width:176px;height:122px}.labs figure{height:auto}.hero,.job,.two,#education .two{grid-template-columns:minmax(0,1fr)}.hero{gap:0}.hero>div{padding-bottom:28px}.hero img{max-width:400px;margin:auto}.job .pic{order:-1;min-height:0}.bio{columns:1}.aw li{grid-template-columns:3em minmax(0,1fr)}.aw li>:last-child{grid-column:2}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+@media print{nav,button,.film,.film button,#aurora{display:none}.pic.wait{opacity:1;transform:none}.job,.labs>div,.aw li{break-inside:avoid}}
 </style>
 </head>
 <body>
-<header class="band field"><canvas id="aurora" aria-hidden="true"></canvas><i class="orb" aria-hidden="true"></i><div class="hero">
+<header class="band field"><canvas id="aurora" aria-hidden="true"></canvas><div class="hero">
 <div>
 <h1>游佳馨<span>Cindy</span></h1>
 <p class="role">互動設計 × AI 程式開發</p>
@@ -232,19 +231,16 @@ b.addEventListener('click',async()=>{
 });
 }
 {
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,$=s=>document.querySelector(s),hero=$('header'),cv=$('#aurora'),orb=$('.orb'),c=cv.getContext('2d');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,$=s=>document.querySelector(s),hero=$('header'),cv=$('#aurora'),c=cv.getContext('2d');
 // 流動極光：低解析繪製再用 CSS 模糊
 const W=cv.width=240,H=cv.height=135;
 const bands=[['#8fa0ff',.30,26,.23,0],['#7fe0f2',.52,22,.31,2],['#ffe88a',.80,16,.19,4],['#c3a6ff',.68,24,.27,5.2]];
 const draw=s=>{c.clearRect(0,0,W,H);for(const [col,y,w,v,p] of bands){c.beginPath();for(let x=-20;x<=W+20;x+=10)c.lineTo(x,H*y+Math.sin(x/46+s*v+p)*17+Math.sin(x/21-s*v*1.4+p)*7);c.strokeStyle=col;c.globalAlpha=.62+.2*Math.sin(s*.5+p);c.lineWidth=w;c.stroke()}};
-// 光球：滑鼠在首屏時跟隨，其餘時間自己漂移
-let on=true,raf=0,mouse=null,x=null,y=null;
-const tick=ts=>{const s=ts/1000,w=hero.clientWidth,h=hero.clientHeight;draw(s);const tx=mouse?mouse[0]:w*(.36+.2*Math.sin(s*.33)),ty=mouse?mouse[1]:h*(.4+.22*Math.sin(s*.47+1));if(x===null){x=tx;y=ty}const k=mouse?.1:.02;x+=(tx-x)*k;y+=(ty-y)*k;orb.style.transform=`translate(${x}px,${y}px) scale(${1+.06*Math.sin(s*2)})`;raf=on?requestAnimationFrame(tick):0};
+let on=true,raf=0;
+const tick=ts=>{draw(ts/1000);raf=on?requestAnimationFrame(tick):0};
 if(calm)draw(3);else{
 raf=requestAnimationFrame(tick);
 new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&!raf)raf=requestAnimationFrame(tick)}).observe(hero);
-hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){const b=hero.getBoundingClientRect();mouse=[e.clientX-b.left,e.clientY-b.top]}});
-hero.addEventListener('pointerleave',()=>mouse=null);
 // 點擊首屏空白處冒出星星
 hero.addEventListener('click',e=>{if(e.target.closest('a,button')||String(getSelection()))return;const d=document.createElement('div');d.className='star';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';d.innerHTML='<svg viewBox="0 0 70 70" aria-hidden="true"><path fill="#2438c9" d="M35 2Q36.5 20 38 32Q50 33.5 68 35Q50 36.5 38 38Q36.5 50 35 68Q33.5 50 32 38Q20 36.5 2 35Q20 33.5 32 32Q33.5 20 35 2Z"/><path fill="#ffd21f" d="M20 20Q31 31 35 32Q39 31 50 20Q39 31 38 35Q39 39 50 50Q39 39 35 38Q31 39 20 50Q31 39 32 35Q31 31 20 20Z"/></svg>';document.body.append(d);d.addEventListener('animationend',()=>d.remove())});
 // 膠卷跑馬燈：複製一份無縫循環
