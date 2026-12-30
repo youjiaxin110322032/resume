@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>游佳馨個人履歷</title>
-<meta name="claude:search" content="個人履歷與作品集網頁，介紹互動設計與 AI 程式開發的專案、課堂實作、技能、獎項、證照與自傳。上方有照片、簡介與 Email，專案以圖文並排呈現。版面簡潔，白底配淡紫灰與藍色。也可稱為線上履歷、求職作品集、portfolio、CV。">
+<meta name="claude:search" content="個人履歷與作品集網頁，介紹互動設計與 AI 程式開發的專案、技術實作、技能、獎項、證照與自傳。上方有照片、簡介與 Email，專案以圖文並排呈現。版面簡潔，白底配淡紫灰與藍色。也可稱為線上履歷、求職作品集、portfolio、CV。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
@@ -43,18 +43,20 @@ h3{font-size:clamp(20px,2.3vw,25px);font-weight:700;line-height:1.4;text-wrap:ba
 .date{color:var(--soft);font-size:15px}.award{display:inline-block;color:var(--blue);font-weight:700}
 .what{font-weight:500;margin:10px 0 12px}
 .dot li{position:relative;padding-left:1.1em}.dot li+li{margin-top:8px}.dot li::before{content:"";position:absolute;left:0;top:.75em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
-.labs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(28px,3.5vw,44px)}
-.labs figure{background:#fff;height:190px;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;margin-bottom:16px}.labs figure img{max-height:170px;min-width:0;object-fit:contain}
-.labs h3{font-size:19px;margin-bottom:6px}.more{margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+.lead{max-width:44em;margin:-16px auto 44px 0;font-size:18px}.lead,.see{text-wrap:pretty}.see{margin-top:14px;font-weight:500}
+.band>.lead{max-width:1160px;margin-inline:auto}
+.labs{margin-top:clamp(48px,6vw,84px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(28px,3.5vw,44px)}
+.labs figure{background:#fff;height:270px;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;margin-bottom:16px}.labs figure img{max-height:250px;min-width:0;object-fit:contain}
+.labs h3{font-size:20px;margin-bottom:6px}.more{margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5vw,72px)}
-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px clamp(28px,5vw,72px)}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:32px clamp(24px,3vw,44px)}
 dt{font-weight:700;font-size:18px;margin-bottom:4px}
 .aw li{display:grid;grid-template-columns:4em 8.5em minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--line)}.aw li:last-child{border-bottom:1px solid var(--line)}
 .aw b{font-weight:700}.aw .top b{color:var(--blue)}.aw span:first-child{color:var(--soft)}
 #education .two{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.cert{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:36px}.cert li{padding:9px 0;border-top:1px solid var(--line)}.sub{font-size:22px;font-weight:700;margin-bottom:16px}
 .bio{columns:2;column-gap:clamp(36px,5vw,72px)}.bio p{break-inside:avoid;margin-bottom:1.1em}
 footer h2{margin-bottom:12px}
-@media(max-width:760px){.hero,.job,.two,#education .two{grid-template-columns:minmax(0,1fr)}.hero{gap:0}.hero>div{padding-bottom:28px}.hero img{max-width:400px;margin:auto}.job .pic{order:-1;min-height:0}.bio{columns:1}.aw li{grid-template-columns:3em minmax(0,1fr)}.aw li>:last-child{grid-column:2}}
+@media(max-width:760px){.labs figure{height:auto}.hero,.job,.two,#education .two{grid-template-columns:minmax(0,1fr)}.hero{gap:0}.hero>div{padding-bottom:28px}.hero img{max-width:400px;margin:auto}.job .pic{order:-1;min-height:0}.bio{columns:1}.aw li{grid-template-columns:3em minmax(0,1fr)}.aw li>:last-child{grid-column:2}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{nav,button{display:none}.job,.labs>div,.aw li{break-inside:avoid}}
 </style>
@@ -69,7 +71,7 @@ footer h2{margin-bottom:12px}
 </div>
 <img src="img/headshot.jpg" width="880" height="880" alt="游佳馨的半身照，穿著深色西裝外套與深藍領帶，雙手抱胸微笑">
 </div></header>
-<nav aria-label="頁面導覽"><div><a href="#projects">專案</a><a href="#labs">課堂實作</a><a href="#skills">技能</a><a href="#awards">獎項</a><a href="#education">學歷與證照</a><a href="#about">自傳</a></div></nav>
+<nav aria-label="頁面導覽"><div><a href="#projects">專案</a><a href="#labs">專案實作</a><a href="#skills">技能</a><a href="#awards">獎項</a><a href="#education">學歷與證照</a><a href="#about">自傳</a></div></nav>
 <main>
 <section class="band" id="projects"><h2>專案經歷</h2>
 
@@ -85,7 +87,7 @@ footer h2{margin-bottom:12px}
 
 <article class="job"><div><p class="date">2026.10–2027.01</p><h3>經濟部產業發展署 115 年度 AI 新秀計畫</h3><span class="award">300 小時培訓</span>
 <p class="what">Python 與大數據處理、電腦視覺與瑕疵檢測、機器學習、GenAI</p>
-<ul class="dot"><li>AI 影像檢測專題：運用 Python、OpenCV 進行影像前處理與資料擴增，以 YOLOv8 訓練偵測模型，評估精準度與召回率；並以影像縫合技術拼接無人機拍攝的風機葉片畫面，使用 ByteTrack 完成物件追蹤與計數。</li><li>企業知識庫原型：以 Python 搭配 LLM、RAG 架構與向量資料庫（FAISS／Chroma）建立問答系統，並打造視覺化互動查詢介面。</li></ul></div>
+<ul class="dot"><li>AI 影像檢測專題：運用 Python、OpenCV 進行影像前處理與資料擴增，以 YOLOv8 訓練偵測模型，評估精準度與召回率；並以影像縫合技術拼接無人機拍攝的風機葉片畫面，使用 ByteTrack 完成物件追蹤與計數。</li><li>企業知識庫原型：以 Python 搭配 LLM、RAG 架構與向量資料庫（FAISS／Chroma）建立問答系統，並以 Streamlit 打造互動查詢介面。</li></ul><p class="see"><a href="#labs">看培訓期間的專案實作</a></p></div>
 <div class="pic" style="--c:#cfc6ee"><img src="img/tnr.jpg" width="300" height="180" alt="專題封面：AI 辨識未剪耳浪貓，打造人與動物共生智慧社區"></div></article>
 
 <article class="job"><div><p class="date">2025.10–2025.11</p><h3>Next Stop 智慧旅遊</h3><span class="award">2025 觀光盃 Open Data 黑客松 佳作</span>
@@ -104,19 +106,39 @@ footer h2{margin-bottom:12px}
 <div class="pic full" style="--c:#2b57b8"><img src="img/parking.jpg" width="324" height="176" alt="麵包板上的 Arduino 電路、LCD 螢幕與 RFID 感應"></div></article>
 </section>
 
-<section class="band field" id="labs"><h2>課堂實作</h2>
+<section class="band field" id="labs"><h2>專案實作</h2>
+<p class="lead">以下作品皆於經濟部 AI 新秀計畫（金屬中心）培訓期間完成，涵蓋數據工程、知識庫、AI Agent 與電腦視覺。</p>
+<article class="job"><div><h3>多策略 RAG 知識庫 × LINE 推播</h3><span class="award">165 個文件片段，0.75–1.35 秒生成回答</span>
+<p class="what">ChromaDB、multilingual-e5-small、RRF 混合檢索、LINE Messaging API、Streamlit</p>
+<ul class="dot"><li>針對企業規範文件繁多、一般 LLM 容易產生幻覺的問題，建構結合語意與關鍵字的 RRF 混合檢索問答系統。</li><li>回答附引用頁碼可溯源，並能自動推播 500 字內的摘要到 LINE，或匯出 Word／CSV 報表。</li></ul></div>
+<div class="pic full" style="--c:#16161d"><img src="img/rag.jpg" width="1200" height="710" loading="lazy" alt="RAG 問答系統的回答畫面，附字數統計與參考片段"></div></article>
+<article class="job"><div><h3>工廠數據清洗與自動化 SPC</h3><span class="award">90 次量測自動完成 MSA 檢定</span>
+<p class="what">Python、Pandas、X-bar／R 管制圖、Cp／Cpk、ANOVA</p>
+<ul class="dot"><li>盤點溫度、壓力、振動與轉速感測器的缺失值，以熱圖診斷斷線造成的整列缺失，定位到 M04 機台。</li><li>自動產出管制圖與變異數分析，完成 10 組零件、3 位作業員的量測系統分析：Gage R&amp;R 11.00%、可區分數 ndc 為 12。</li></ul></div>
+<div class="pic full" style="--c:#fff"><img src="img/spc.jpg" width="832" height="647" loading="lazy" alt="X-bar 與 R 管制圖，25 個子組皆在管制界限內"></div></article>
+<article class="job"><div><h3>PicoClaw 多通道 AI Agent</h3><span class="award">串接 LINE、Telegram、Discord</span>
+<p class="what">本機部署、Cloudflare Tunnel、Webhook、RAG、網頁爬取</p>
+<ul class="dot"><li>在本機部署 PicoClaw Gateway，透過 Cloudflare Tunnel 建立對外通道，讓 AI Agent 能跨通訊軟體接收指令並回傳結構化分析。</li><li>實測單次指令即可抓取並翻譯 10 則 CNN 國際新聞，也能擷取台股 0050 的盤中報價、成交量與績效指標。</li></ul></div>
+<div class="pic" style="--c:#0c111f"><img src="img/gateway.jpg" width="1107" height="263" loading="lazy" alt="Gateway 資料流：Discord 成員、Gateway、RAG 檢索、LLM"></div></article>
+<article class="job"><div><h3>電商爬蟲與 TWSE 數據瀏覽器</h3><span class="award">Streamlit 互動式報表</span>
+<p class="what">Python 爬蟲、Requests／Web API、Streamlit</p>
+<ul class="dot"><li>自動爬取 PChome 100 筆與 MOMO 150 筆商品價格，提供關鍵字篩選與折線圖、圓餅圖、旭日圖切換，並可設定抓取間隔。</li><li>載入 454 筆、14 欄位的 TWSE 企業碳排開放資料，支援條件篩選與 CSV 匯出。</li></ul></div>
+<div class="pic full" style="--c:#16161d"><img src="img/shop.jpg" width="1200" height="594" loading="lazy" alt="MOMO 商品價格分析儀表板，顯示 150 筆商品的價格折線圖"></div></article>
 <div class="labs">
-<div><figure><img src="img/pcb.jpg" width="240" height="126" alt="兩張電路板比對，差異處以紅框標出"></figure><h3>PCB 影像差異檢測</h3><p>不訓練模型，以傳統電腦視覺找出電路板差異：SIFT 與 FLANN 比對特徵、RANSAC 估算透視變換完成對齊，再用 SSIM 計算差異，經形態學處理與連通區分析後框出位置。</p></div>
-<div><figure><img src="img/stand.jpg" width="236" height="189" alt="站立時判定為 Normal 的骨架偵測畫面"><img src="img/fall.jpg" width="236" height="186" alt="倒地時顯示 WARNING: FALL DETECTED 的畫面"></figure><h3>YOLOv8 Pose 跌倒偵測</h3><p>依骨架關鍵點的角度變化、重心高度驟降與邊界框寬高比判斷跌倒，並加上維持時間門檻，避免彎腰或蹲下造成誤報；符合條件時框線轉紅並觸發警報。</p></div>
-<div><figure><img src="img/tree.jpg" width="362" height="187" alt="隨機森林中第一棵決策樹的視覺化"></figure><h3>良率／產量預測</h3><p>機器學習應用練習，包含特徵標準化前後的分佈比較、SVC 決策邊界視覺化，以及隨機森林決策樹。</p></div>
+<div><figure><img src="img/pcb.jpg" width="888" height="443" loading="lazy" alt="兩張 MAX14721 電路板比對，三處差異以紅框標出"></figure><h3>PCB 影像差異檢測</h3><p>不訓練模型，以 SIFT 特徵匹配與 RANSAC 透視對齊解決拍攝角度偏移，再用 SSIM 找出差異。在 MAX14721 測試板上框出 3 處元件與字樣差異。</p></div>
+<div><figure><img src="img/predict.jpg" width="1129" height="445" loading="lazy" alt="Lasso 與 XGBoost 的預測值與真實值散佈圖"></figure><h3>機器學習預測</h3><p>比較 Lasso 與 XGBoost 迴歸模型，R² 分別為 0.796 與 0.829；另練習特徵標準化、SVC 決策邊界與隨機森林。</p></div>
+<div><figure><img src="img/stand.jpg" width="236" height="189" alt="站立時判定為 Normal 的骨架偵測畫面"><img src="img/fall.jpg" width="236" height="186" alt="倒地時顯示 WARNING: FALL DETECTED 的畫面"></figure><h3>YOLOv8 Pose 跌倒偵測</h3><p>依骨架關鍵點角度、重心高度驟降與邊界框寬高比判斷跌倒，並加上維持時間門檻，避免彎腰或蹲下造成誤報。</p></div>
+<div><figure><img src="img/cats.jpg" width="1191" height="664" loading="lazy" alt="YOLO 偵測畫面，框出四隻貓並標示信心分數"></figure><h3>YOLO 即時物件偵測</h3><p>以 GPU 執行 YOLO 模型，偵測影片、攝影機與國道即時影像中的人、車與動物，並標示類別與信心分數。</p></div>
 </div>
-<p class="more"><b>OpenCV 移動偵測：</b>以 MOG2 演算法持續估計背景、分離前景，濾除面積過小的輪廓後，合併標示所有移動區域。</p>
+<p class="more"><b>其他影像處理練習：</b>MOG2 背景相減移動偵測、四點透視校正、傾斜 QR Code 校正與解碼。</p>
 </section>
 
 <section class="band" id="skills"><h2>技能</h2><dl>
-<div><dt>生成式 AI 與自動化開發</dt><dd>LLM API 串接、LangChain、RAG 基礎架構、向量資料庫（FAISS／Chroma）、FastAPI、n8n 自動化工作流</dd></div>
-<div><dt>電腦視覺與 AI 模型</dt><dd>Python、OpenCV、YOLOv8、KNN、CNN</dd></div>
+<div><dt>生成式 AI 與自動化開發</dt><dd>LLM API 串接、LangChain、RAG 混合檢索、AI Agent 部署、FastAPI、n8n 自動化工作流</dd></div>
+<div><dt>電腦視覺與 AI 模型</dt><dd>Python、OpenCV、YOLOv8、KNN、CNN、XGBoost</dd></div>
 <div><dt>介面設計與前端開發</dt><dd>Figma UI／UX 設計、Dashboard 視覺化介面、HTML／CSS／JS、LIFF 網頁、WordPress、Git／GitHub</dd></div>
+<div><dt>數據分析與視覺化</dt><dd>Pandas 資料清洗、Streamlit 儀表板、網頁爬蟲、SPC 管制圖、MSA 量測系統分析</dd></div>
+<div><dt>資料庫</dt><dd>ChromaDB、FAISS、SQLite、SQL 查詢與聚合</dd></div>
 <div><dt>嵌入式硬體與 IoT 整合</dt><dd>Arduino、ESP32、Raspberry Pi（基礎）、光遮斷器與 RFID 感測應用、RESTful API、MQTT 概念</dd></div>
 <div><dt>遊戲、3D 與互動裝置</dt><dd>Unity、Unreal Engine、Maya、Blender、TouchDesigner、AR／VR、臉部表情辨識、流體視覺特效</dd></div>
 <div><dt>AI 工具與多媒體創作</dt><dd>Claude、Cursor、GitHub Copilot、Midjourney、Stable Diffusion、Suno，建置超過 50 種 AI 生成工作流</dd></div>
