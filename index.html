@@ -258,7 +258,7 @@ const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>$(a.getAtt
 const spy=()=>{let i=-1;secs.forEach((s,n)=>{if(!s.hidden&&s.getBoundingClientRect().top<innerHeight*.35)i=n});if(i===cur)return;cur=i;links.forEach((a,n)=>n===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));if(i>=0){const a=links[i],b=a.parentElement;b.scrollLeft=a.offsetLeft-b.offsetLeft-b.clientWidth/2+a.offsetWidth/2}};
 addEventListener('scroll',spy,{passive:true});spy();
 // ── Google Sheet 同步：SHEET 填試算表 ID；讀不到時維持網頁原本內容 ──
-const SHEET='';
+const SHEET='1BRVPEF1hJapFKHYzZn8YcFeXFUmIn5xtRn6p68OvgG8';
 const esc=s=>String(s??'').trim().replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const lines=s=>String(s??'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
 const link=u=>/^(https?:\/\/|mailto:|#)/i.test(u=String(u??'').trim())?esc(u):'';
